@@ -19,8 +19,8 @@ if(typeof module!=='undefined') module.exports={validate,agenda};
 if(typeof document!=='undefined'){
   const form=document.getElementById('event-form'), status=document.getElementById('status'), search=document.getElementById('search'), list=document.getElementById('events');
   let events, editing=null;
-  try { events=JSON.parse(localStorage.getItem(KEY)||'[]'); if(!Array.isArray(events)) throw new Error(); }
-  catch(e){status.textContent='Saved data could not be read. No data was overwritten.';form.querySelector('button').disabled=true;}
+  try { events=JSON.parse(localStorage.getItem(KEY)||'[]'); if(!Array.isArray(events)) throw new Error(); for(const e of events){if(!e || typeof e.id !== 'string') throw new Error(); validate(e); } }
+  catch(e){events=null;status.textContent='Saved data could not be read. No data was overwritten.';form.querySelector('button').disabled=true;}
   function el(tag,value){const node=document.createElement(tag);node.textContent=value;return node;}
   function button(label,fn){const b=el('button',label);b.type='button';b.addEventListener('click',fn);return b;}
   function reset(){editing=null;form.reset();document.getElementById('heading').textContent='Register event';document.getElementById('cancel').hidden=true;}
