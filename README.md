@@ -1,5 +1,7 @@
 # Cultural Events Platform Prototype
 
+[![CI](https://github.com/matheusmartinez776/cultural-events-prototype/actions/workflows/ci.yml/badge.svg)](https://github.com/matheusmartinez776/cultural-events-prototype/actions/workflows/ci.yml)
+
 A responsive web prototype reconstructed with AI assistance from the academic Extension Project II report in Systems Analysis and Development at Anhanguera University. The original source code was not available.
 
 ## Features
@@ -33,3 +35,7 @@ Manual checks: create two events with different dates, verify ordering, search, 
 The original report describes requirements gathering, a functional prototype for cultural event registration and promotion, an agenda, descriptions, contact information and user guidance. The scope was intentionally simplified to suit the community association's resources and usability needs.
 
 HTML, CSS, JavaScript, localStorage, search and the exact interface are reconstruction choices. This demo has no authentication, server database, public publishing or cross-device synchronization. Clearing browser storage removes records. No personal information from the report is included.
+
+## Continuous integration
+
+GitHub Actions runs the project checks on pushes and pull requests. See the linked workflow for actual results. A configured workflow does not imply passing tests.
